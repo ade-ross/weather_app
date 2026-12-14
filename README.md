@@ -1,0 +1,61 @@
+# Advanced Weather App
+
+A weather app built with **Flutter**, from the last module of the *Piscine Mobile* at **42 Madrid**.
+
+It shows the weather where you are (GPS) or for any city you search, in three tabs, with temperature charts.
+
+## Features
+
+- **Search bar** with suggestions (up to 5 cities, with region and country) that update as you type
+- **Geolocation button**: weather for your current position, with permission handling
+- **Currently**: temperature, description, icon and wind speed
+- **Today**: chart of the temperature over the day + scrollable hourly list (time, icon, temperature, wind)
+- **Weekly**: chart of min and max temperatures + scrollable daily list (day, icon, min, max)
+- **Error handling**: no connection, GPS off, permission denied, city not found, all with a *Retry* button
+- Fixed background image, dark theme, adapts to landscape and small screens
+
+## Screenshots
+
+<!-- Add your screenshots here, e.g. -->
+<!-- <img src="screenshots/currently.png" width="250"> -->
+
+## Run it
+
+Requires Flutter 3.50 or newer.
+
+```bash
+flutter pub get
+flutter run            # pick your phone, Chrome or desktop
+```
+
+Install it on an Android phone:
+
+```bash
+flutter build apk --release
+# then install build/app/outputs/flutter-apk/app-release.apk
+```
+
+> GPS works on Android, iOS and web. On Linux desktop, use the search bar.
+
+## Project structure
+
+```
+lib/
+├── main.dart               # app, page state (GPS, search, loading, errors), layout
+├── weather_api.dart        # HTTP calls + data classes (City, Forecast, ...)
+├── weather_codes.dart      # WMO weather code -> description, icon, color
+├── tabs.dart               # Currently / Today / Weekly tabs and shared widgets
+└── temperature_chart.dart  # line chart drawn with CustomPainter (no chart package)
+assets/
+└── background.jpg
+```
+
+## APIs
+
+- [Open-Meteo](https://open-meteo.com/): forecast and city search (free, no API key)
+- [BigDataCloud](https://www.bigdatacloud.com/): reverse geocoding of the GPS position (free client-side API, no key)
+
+## Packages
+
+- [`http`](https://pub.dev/packages/http)
+- [`geolocator`](https://pub.dev/packages/geolocator)
