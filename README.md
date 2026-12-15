@@ -23,6 +23,13 @@ It shows the weather where you are (GPS) or for any city you search, in three ta
   <img src="screenshots/weekly.png" width="250">
 </p>
 
+The background follows the weather and the time of day in the city you search:
+
+<p align="center">
+  <img src="screenshots/clear_day.png" width="250">
+  <img src="screenshots/rain_day.png" width="250">
+</p>
+
 ## Run it
 
 Requires Flutter 3.50 or newer.
