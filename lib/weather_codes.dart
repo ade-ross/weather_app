@@ -27,7 +27,9 @@ String describeWeather(int code) => switch (code) {
       _ => 'Unknown',
     };
 
-IconData weatherIcon(int code) => switch (code) {
+// At night a clear sky shows the moon instead of the sun
+IconData weatherIcon(int code, {bool isDay = true}) => switch (code) {
+      0 || 1 when !isDay => Icons.nightlight_round,
       0 || 1 => Icons.wb_sunny,
       2 => Icons.wb_cloudy,
       3 => Icons.cloud,
@@ -39,10 +41,21 @@ IconData weatherIcon(int code) => switch (code) {
       _ => Icons.help_outline,
     };
 
-Color weatherColor(int code) => switch (code) {
+Color weatherColor(int code, {bool isDay = true}) => switch (code) {
+      0 || 1 when !isDay => Colors.indigo.shade100,
       0 || 1 => Colors.amber,
       2 || 3 || 45 || 48 => Colors.blueGrey.shade200,
       >= 71 && <= 77 || 85 || 86 => Colors.white,
       >= 95 && <= 99 => Colors.deepPurple.shade200,
       _ => Colors.lightBlue.shade200, // drizzle and rain
     };
+
+// Background image that matches the sky: clear, cloudy or rain + day or night
+String weatherBackground(int code, {bool isDay = true}) {
+  final sky = switch (code) {
+    0 || 1 => 'clear',
+    >= 51 && <= 67 || >= 80 && <= 82 || >= 95 && <= 99 => 'rain',
+    _ => 'cloudy', // clouds, fog and snow
+  };
+  return 'assets/backgrounds/${sky}_${isDay ? 'day' : 'night'}.jpg';
+}

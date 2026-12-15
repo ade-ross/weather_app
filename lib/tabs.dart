@@ -50,7 +50,11 @@ class PlaceHeader extends StatelessWidget {
   }
 }
 
-String formatTemp(double t) => '${t.toStringAsFixed(1)}°C';
+String formatTemp(double t) {
+  final text = t.toStringAsFixed(1);
+  return '${text == '-0.0' ? '0.0' : text}°C'; // -0.04 would be shown as "-0.0"
+}
+
 String twoDigits(int n) => n.toString().padLeft(2, '0');
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -78,7 +82,8 @@ class CurrentlyTab extends StatelessWidget {
             const SizedBox(height: 8),
             Text(describeWeather(now.code), style: const TextStyle(fontSize: 20)),
             const SizedBox(height: 16),
-            Icon(weatherIcon(now.code), size: 96, color: weatherColor(now.code)),
+            Icon(weatherIcon(now.code, isDay: now.isDay),
+                size: 96, color: weatherColor(now.code, isDay: now.isDay)),
             const SizedBox(height: 24),
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -160,7 +165,8 @@ class _HourCard extends StatelessWidget {
         children: [
           Text('${twoDigits(hour.time.hour)}:00',
               style: const TextStyle(fontWeight: FontWeight.w600)),
-          Icon(weatherIcon(hour.code), color: weatherColor(hour.code), size: 28),
+          Icon(weatherIcon(hour.code, isDay: hour.isDay),
+              color: weatherColor(hour.code, isDay: hour.isDay), size: 28),
           Text(formatTemp(hour.temperature), style: const TextStyle(color: accentOrange)),
           Row(
             mainAxisSize: MainAxisSize.min,

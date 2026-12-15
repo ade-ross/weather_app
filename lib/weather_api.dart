@@ -36,7 +36,8 @@ class CurrentWeather {
   final double temperature; // °C
   final int code;           // WMO weather code
   final double wind;        // km/h
-  const CurrentWeather(this.temperature, this.code, this.wind);
+  final bool isDay;         // false between sunset and sunrise, in the city
+  const CurrentWeather(this.temperature, this.code, this.wind, this.isDay);
 }
 
 class HourWeather {
@@ -44,7 +45,8 @@ class HourWeather {
   final double temperature;
   final int code;
   final double wind;
-  const HourWeather(this.time, this.temperature, this.code, this.wind);
+  final bool isDay;
+  const HourWeather(this.time, this.temperature, this.code, this.wind, this.isDay);
 }
 
 class DayWeather {
@@ -72,7 +74,7 @@ class Forecast {
 
     return Forecast(
       CurrentWeather(_num(c['temperature_2m']), _num(c['weather_code']).toInt(),
-          _num(c['wind_speed_10m'])),
+          _num(c['wind_speed_10m']), _num(c['is_day']) == 1),
       [
         // hourly data starts at 00:00 today: the first 24 values are today
         for (var i = 0; i < hours.length && i < 24; i++)
@@ -81,6 +83,7 @@ class Forecast {
             _num(h['temperature_2m'][i]),
             _num(h['weather_code'][i]).toInt(),
             _num(h['wind_speed_10m'][i]),
+            _num(h['is_day'][i]) == 1,
           ),
       ],
       [
@@ -170,8 +173,8 @@ class WeatherApi {
     final url = Uri.https('api.open-meteo.com', '/v1/forecast', {
       'latitude': '${city.latitude}',
       'longitude': '${city.longitude}',
-      'current': 'temperature_2m,weather_code,wind_speed_10m',
-      'hourly': 'temperature_2m,weather_code,wind_speed_10m',
+      'current': 'temperature_2m,weather_code,wind_speed_10m,is_day',
+      'hourly': 'temperature_2m,weather_code,wind_speed_10m,is_day',
       'daily': 'weather_code,temperature_2m_max,temperature_2m_min',
       'timezone': 'auto', // times in the city's local time
       'forecast_days': '7',

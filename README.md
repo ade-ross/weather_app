@@ -12,7 +12,8 @@ It shows the weather where you are (GPS) or for any city you search, in three ta
 - **Today**: chart of the temperature over the day + scrollable hourly list (time, icon, temperature, wind)
 - **Weekly**: chart of min and max temperatures + scrollable daily list (day, icon, min, max)
 - **Error handling**: no connection, GPS off, permission denied, city not found, all with a *Retry* button
-- Fixed background image, dark theme, adapts to landscape and small screens
+- **Day and night**: moon instead of sun after sunset, and a background that matches the weather (clear, cloudy, rain)
+- Dark theme, adapts to landscape and small screens
 
 ## Screenshots
 
@@ -46,11 +47,11 @@ flutter build apk --release
 lib/
 ├── main.dart               # app, page state (GPS, search, loading, errors), layout
 ├── weather_api.dart        # HTTP calls + data classes (City, Forecast, ...)
-├── weather_codes.dart      # WMO weather code -> description, icon, color
+├── weather_codes.dart      # WMO weather code -> description, icon, color, background
 ├── tabs.dart               # Currently / Today / Weekly tabs and shared widgets
 └── temperature_chart.dart  # line chart drawn with CustomPainter (no chart package)
 assets/
-└── background.jpg
+└── backgrounds/            # clear / cloudy / rain, day and night
 ```
 
 ## APIs

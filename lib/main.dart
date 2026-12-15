@@ -3,6 +3,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 import 'tabs.dart';
 import 'weather_api.dart';
+import 'weather_codes.dart';
 
 const connectionError =
     'The service connection is lost, please check your internet connection or try again later';
@@ -42,6 +43,8 @@ class _WeatherPageState extends State<WeatherPage> {
 
   City? city;             // the place shown in the tabs
   Forecast? forecast;     // its weather
+  // kept while a new city loads, so the background changes only once
+  String background = weatherBackground(3, isDay: false);
   List<City> suggestions = [];
   String? error;
   VoidCallback? retryAction;
@@ -199,6 +202,7 @@ class _WeatherPageState extends State<WeatherPage> {
       if (!isCurrent(id)) return;
       setState(() {
         forecast = result;
+        background = weatherBackground(result.current.code, isDay: result.current.isDay);
         loading = false;
       });
     } catch (_) {
@@ -293,11 +297,13 @@ class _WeatherPageState extends State<WeatherPage> {
 
     // The background image is painted ONCE, under everything.
     // The Scaffold is transparent, so the tabs slide over a fixed background.
-    return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF0E0E1A), // visible only until the image is loaded
+    // AnimatedContainer fades from one image to the next when the weather changes.
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 600),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0E0E1A), // visible only until the image is loaded
         image: DecorationImage(
-          image: AssetImage('assets/background.jpg'),
+          image: AssetImage(background),
           fit: BoxFit.cover,
         ),
       ),
