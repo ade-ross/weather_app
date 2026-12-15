@@ -16,8 +16,11 @@ It shows the weather where you are (GPS) or for any city you search, in three ta
 
 ## Screenshots
 
-<!-- Add your screenshots here, e.g. -->
-<!-- <img src="screenshots/currently.png" width="250"> -->
+<p align="center">
+  <img src="screenshots/currently.png" width="250">
+  <img src="screenshots/today.png" width="250">
+  <img src="screenshots/weekly.png" width="250">
+</p>
 
 ## Run it
 
